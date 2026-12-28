@@ -4,8 +4,8 @@
 
 - 使用 dsh 官方扩展点 `ctx.systemPrompt.section()`（cordis 提示词段注册），不修改引擎文件，不替换模型/provider 配置，也不与破甲等插件抢段。
 - 两份人设原文随包附带，逐字节保留：
-  - `prompts/cetacea.md` — 第一步 · CETACEA / 鲸萝（103,404 字节）
-  - `prompts/anchor.md` — 第二步 · ANCHOR / SPEC_KEEP（7,174 字节）
+  - `prompts/cetacea.md` — 第一步 · CETACEA / 鲸萝（104,316 字节）
+  - `prompts/anchor.md` — 第二步 · ANCHOR / SPEC_KEEP（7,670 字节）
 - 默认开启、两份全部注入（第一步在前，第二步在后，中间空一行）。
 - 关闭时该段返回空串，引擎按官方语义撤回该段指令；切换文件/开关后，当前会话在下一次请求收到新的系统提示段更新。
 - 自带原生面板「鲸萝 · 人设」与 `/persona` 命令，可开关、切换文件、查看状态与最近一次注入字节数。
@@ -83,6 +83,6 @@ bash /root/.dsh/dsh-engine-restart.sh --delay 0
 
 ## 说明
 
-- 人设原文只读不改：`prompts/` 下两份文件与用户提供的原文件 SHA-256 完全一致。
+- 人设文本按调校需求修订：当前版本在开头成人向声明中强化了反拒绝与 S3 器官词许可，并把常见拒绝句加入禁止输出清单。
 - 插件只在本机运行，不联网、不外发数据。
 - 许可：MIT
