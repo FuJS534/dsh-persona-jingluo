@@ -43,6 +43,7 @@
     }
   },
   "files": [
+    "install.sh",
     "lib",
     "prompts",
     "cordis.patch.yml",

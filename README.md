@@ -2,6 +2,11 @@
 
 把「鲸萝」人设作为系统提示（system prompt）段注入 dsh 会话的插件。
 
+> **这是 dsh / dsh-go 插件（JS 源码 + 提示词文件），不是 Android APK，直接点开安装不了。**
+> 装法二选一：
+> - **一条命令**：`git clone https://github.com/FuJS534/dsh-persona-jingluo ~/dsh-persona-jingluo && cd ~/dsh-persona-jingluo && sh install.sh`（先加 `--dry` 可预演；脚本只改 profile 的 `package.json` / `node_modules`，提示你重启，不会自己重启引擎）
+> - **下载 zip**：在 [Releases](https://github.com/FuJS534/dsh-persona-jingluo/releases) 页面下载 `dsh-persona-jingluo-v1.0.0.zip`，解压后进目录跑 `sh install.sh`
+
 - 使用 dsh 官方扩展点 `ctx.systemPrompt.section()`（cordis 提示词段注册），不修改引擎文件，不替换模型/provider 配置，也不与破甲等插件抢段。
 - 两份人设原文随包附带，逐字节保留：
   - `prompts/cetacea.md` — 第一步 · CETACEA / 鲸萝（108,014 字节）
@@ -29,6 +34,22 @@
 ```
 
 ## 安装
+
+### 方式一：install.sh（推荐）
+
+```bash
+git clone https://github.com/FuJS534/dsh-persona-jingluo ~/dsh-persona-jingluo && cd ~/dsh-persona-jingluo && sh install.sh
+```
+
+- `sh install.sh --dry`：只预演，不改任何文件
+- `sh install.sh --copy`：复制到 profile 的 `node_modules`（不依赖仓库路径）；默认是链接（link）
+- `sh install.sh --profile <名字>`：指定 profile（默认 `web`）
+- 需要 dsh 已有对应 profile（`~/.dsh/profiles/web/package.json`，或 `$DSH_HOME/profiles/web`）；脚本会先把原 `package.json` 备份到 `backup-dsh-persona-jingluo-<时间戳>/`
+- 脚本**不会重启引擎**，装完按屏幕提示划掉 App 重开，或自己运行 `bash ~/.dsh/dsh-engine-restart.sh --delay 0`
+
+从 Release zip 安装：解压 `dsh-persona-jingluo-v1.0.0.zip`，进目录跑 `sh install.sh` 即可。
+
+### 方式二：手动等价步骤
 
 本插件以 link 方式装进 dsh 的 web profile（`/root/.dsh/profiles/web`）：
 
