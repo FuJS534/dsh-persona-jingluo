@@ -1,6 +1,6 @@
 {
   "name": "dsh-persona-jingluo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "鲸萝 · 人设：把 CETACEA / 鲸萝（第一步.md）与 ANCHOR / SPEC_KEEP（第二步.md）两份系统提示作为人设段注入 dsh 会话。不改引擎、不动模型配置，带原生面板与 /persona 命令，可开关注入、切换两份文件、查看状态。",
   "type": "module",
   "main": "lib/index.js",
